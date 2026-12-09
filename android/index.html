@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تثبيت تطبيق تشغيل كوفي درب</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/attendance-app/icon-192.png">
+<style>
+  :root { --brown:#3b2a1f; --cream:#f5f2ee; --line:#e4ddd4; --muted:#6f6258; --accent:#b07a45; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--brown);
+         font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans Bengali","Noto Sans Devanagari",sans-serif;
+         line-height:1.6; }
+  main { max-width:520px; margin:0 auto; padding:24px 18px 40px; }
+  .langs { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-bottom:20px; }
+  .langs button { border:1px solid var(--line); background:#fff; color:var(--brown); border-radius:999px;
+                  padding:6px 14px; font:inherit; font-size:14px; cursor:pointer; }
+  .langs button[aria-pressed="true"] { background:var(--brown); color:#fff; border-color:var(--brown); }
+  header { text-align:center; }
+  header img { width:88px; height:88px; border-radius:22px; box-shadow:0 4px 14px rgba(59,42,31,.18); }
+  h1 { font-size:24px; margin:14px 0 4px; }
+  .sub { color:var(--muted); margin:0 0 22px; font-size:15px; }
+  .dl { display:block; text-align:center; background:var(--brown); color:#fff; text-decoration:none;
+        border-radius:14px; padding:16px; font-size:18px; font-weight:700; }
+  .dl small { display:block; font-weight:400; font-size:13px; opacity:.8; margin-top:2px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; margin-top:18px; }
+  .card h2 { font-size:17px; margin:0 0 8px; }
+  ol { margin:0; padding-inline-start:22px; }
+  ol li { margin:6px 0; }
+  .note { font-size:14px; color:var(--muted); margin:8px 0 0; }
+  a.link { color:var(--accent); word-break:break-all; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-l="ar" aria-pressed="true">العربية</button>
+    <button type="button" data-l="en" aria-pressed="false">English</button>
+    <button type="button" data-l="bn" aria-pressed="false">বাংলা</button>
+    <button type="button" data-l="hi" aria-pressed="false">हिन्दी</button>
+  </nav>
+
+  <header>
+    <img src="/attendance-app/icon-192.png" alt="">
+    <h1 data-t="title"></h1>
+    <p class="sub" data-t="sub"></p>
+  </header>
+
+  <a class="dl" href="darb-coffee-operations.apk" download>
+    <span data-t="btn"></span>
+    <small data-t="size"></small>
+  </a>
+
+  <section class="card">
+    <h2 data-t="stepsTitle"></h2>
+    <ol id="steps"></ol>
+  </section>
+
+  <section class="card">
+    <h2 data-t="iosTitle"></h2>
+    <p data-t="ios" style="margin:0"></p>
+    <p class="note"><a class="link" href="/attendance-app/">yahlaa77.github.io/attendance-app</a></p>
+  </section>
+
+  <p class="note" data-t="updates" style="text-align:center;margin-top:18px"></p>
+</main>
+
+<script>
+const T = {
+  ar: { dir:"rtl",
+    title:"تشغيل كوفي درب",
+    sub:"تطبيق موظفي DARB | Coffee لجوالات أندرويد",
+    btn:"تنزيل التطبيق", size:"أندرويد · 2.2 ميغابايت",
+    stepsTitle:"طريقة التثبيت",
+    steps:[
+      "اضغط «تنزيل التطبيق».",
+      "افتح الملف من الإشعارات أو من «التنزيلات».",
+      "إذا ظهر تنبيه، اضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، ثم ارجع واضغط «تثبيت».",
+      "إذا ظهر تنبيه من Play Protect، اضغط «مزيد من التفاصيل» ثم «التثبيت على أي حال».",
+      "افتح التطبيق وسجّل الدخول بحسابك."
+    ],
+    iosTitle:"جوال آيفون",
+    ios:"افتح الرابط التالي في Safari، ثم اضغط زر المشاركة واختر «إضافة إلى الشاشة الرئيسية».",
+    updates:"التحديثات تصل تلقائياً، ولا حاجة لإعادة التثبيت." },
+  en: { dir:"ltr",
+    title:"Darb Coffee Operations",
+    sub:"The DARB | Coffee staff app for Android phones",
+    btn:"Download the app", size:"Android · 2.2 MB",
+    stepsTitle:"How to install",
+    steps:[
+      "Tap “Download the app”.",
+      "Open the file from the notification or from Downloads.",
+      "If a warning appears, tap Settings, turn on “Allow from this source”, then go back and tap Install.",
+      "If Play Protect warns you, tap “More details”, then “Install anyway”.",
+      "Open the app and sign in with your account."
+    ],
+    iosTitle:"iPhone",
+    ios:"Open the link below in Safari, tap the Share button and choose “Add to Home Screen”.",
+    updates:"Updates arrive automatically; there is no need to reinstall." },
+  bn: { dir:"ltr",
+    title:"দার্ব কফি অপারেশনস",
+    sub:"অ্যান্ড্রয়েড ফোনের জন্য DARB | Coffee কর্মীদের অ্যাপ",
+    btn:"অ্যাপ ডাউনলোড করুন", size:"অ্যান্ড্রয়েড · 2.2 MB",
+    stepsTitle:"কীভাবে ইনস্টল করবেন",
+    steps:[
+      "“অ্যাপ ডাউনলোড করুন” বোতামে চাপুন।",
+      "নোটিফিকেশন বা “ডাউনলোড” থেকে ফাইলটি খুলুন।",
+      "সতর্কবার্তা এলে “সেটিংস” চাপুন, “এই উৎস থেকে অনুমতি দিন” চালু করুন, তারপর ফিরে এসে “ইনস্টল” চাপুন।",
+      "Play Protect সতর্ক করলে “আরও বিবরণ”, তারপর “তবুও ইনস্টল করুন” চাপুন।",
+      "অ্যাপটি খুলুন এবং আপনার অ্যাকাউন্ট দিয়ে লগ ইন করুন।"
+    ],
+    iosTitle:"আইফোন",
+    ios:"নিচের লিংকটি Safari-তে খুলুন, শেয়ার বোতাম চাপুন এবং “হোম স্ক্রিনে যোগ করুন” বেছে নিন।",
+    updates:"আপডেট স্বয়ংক্রিয়ভাবে আসে, আবার ইনস্টল করার দরকার নেই।" },
+  hi: { dir:"ltr",
+    title:"दर्ब कॉफ़ी ऑपरेशंस",
+    sub:"एंड्रॉइड फ़ोन के लिए DARB | Coffee कर्मचारियों का ऐप",
+    btn:"ऐप डाउनलोड करें", size:"एंड्रॉइड · 2.2 MB",
+    stepsTitle:"इंस्टॉल कैसे करें",
+    steps:[
+      "“ऐप डाउनलोड करें” बटन दबाएँ।",
+      "नोटिफ़िकेशन या “डाउनलोड” से फ़ाइल खोलें।",
+      "चेतावनी आए तो “सेटिंग्स” दबाएँ, “इस स्रोत से अनुमति दें” चालू करें, फिर वापस आकर “इंस्टॉल” दबाएँ।",
+      "Play Protect चेतावनी दे तो “और जानकारी”, फिर “फिर भी इंस्टॉल करें” दबाएँ।",
+      "ऐप खोलें और अपने खाते से लॉग इन करें।"
+    ],
+    iosTitle:"आईफ़ोन",
+    ios:"नीचे दिया लिंक Safari में खोलें, शेयर बटन दबाएँ और “होम स्क्रीन में जोड़ें” चुनें।",
+    updates:"अपडेट अपने आप आते हैं, दोबारा इंस्टॉल करने की ज़रूरत नहीं।" }
+};
+function setLang(l) {
+  const t = T[l] || T.ar;
+  document.documentElement.lang = l;
+  document.documentElement.dir = t.dir;
+  document.title = t.title;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  const ol = document.getElementById("steps");
+  ol.replaceChildren(...t.steps.map(s => { const li = document.createElement("li"); li.textContent = s; return li; }));
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
+  try { localStorage.setItem("darb-install-lang", l); } catch (e) {}
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l)));
+let start = "ar";
+try { start = localStorage.getItem("darb-install-lang") || (navigator.language || "ar").slice(0, 2); } catch (e) {}
+setLang(T[start] ? start : "ar");
+</script>
+</body>
+</html>
