@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.darbcoffee.attendance",
+        "sha256_cert_fingerprints": ["26:F3:19:E7:30:96:03:C8:CC:47:74:1C:C1:19:8A:77:CA:3A:E5:91:66:A7:D2:D4:20:EC:89:6C:BA:31:D2:ED"]
+      }
+    }]
